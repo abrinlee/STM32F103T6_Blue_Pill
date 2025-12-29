@@ -1,0 +1,55 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Firmware",
+            "type": "shell",
+            "command": "make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Clean Build",
+            "type": "shell",
+            "command": "make clean",
+            "problemMatcher": []
+        },
+        {
+            "label": "Rebuild All",
+            "type": "shell",
+            "command": "make clean && make",
+            "group": "build",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Flash with ST-Link",
+            "type": "shell",
+            "command": "make flash",
+            "dependsOn": "Build Firmware",
+            "problemMatcher": []
+        },
+        {
+            "label": "Show Size",
+            "type": "shell",
+            "command": "make size",
+            "dependsOn": "Build Firmware",
+            "problemMatcher": []
+        },
+        {
+            "label": "Disassemble",
+            "type": "shell",
+            "command": "make disasm",
+            "dependsOn": "Build Firmware",
+            "problemMatcher": []
+        }
+    ]
+}
